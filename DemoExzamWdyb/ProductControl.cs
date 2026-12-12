@@ -1,4 +1,6 @@
 ﻿using DemoExzamWdyb.Models;
+using DemoExzamWdyb;
+using DemoExzamWdyb.Models;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -23,28 +25,46 @@ namespace DemoExzamWdyb
             {
                 label1.Text = product.Category + " | " + product.Productname;
                 label3.Text = product.Decription;
-                label4.Text ="Производитель: " + product.Fabric;
-                label5.Text= "Поставщик: " + product.Fabric;
+                label4.Text = "Производитель: " + product.Fabric;
+                label5.Text = "Поставщик: " + product.Fabric;
                 label6.Text = "Цена: " + product.Price.ToString();
+                if (product.Quantity == 0)
+                {
+                    this.BackColor = Color.LightBlue;
+                }
+
+                if (product.Sale > 12)
+                {
+                    this.BackColor = Color.FromArgb(255, 0xf4, 0xa4, 0x60);
+                }
+
                 if (product.Sale != 0)
                 {
                     label6.ForeColor = Color.Red;
                     label6.Font = new Font(label6.Font, FontStyle.Strikeout);
-                    var price = product.Price*(1f-product.Sale/100f);
+                    var price = product.Price * (1f - product.Sale / 100f);
                     label8.Text = price?.ToString("F2");
                 }
                 else
                 {
                     label8.Visible = false;
                 }
-                label7.Text=product.Quantity.ToString()+" "+product.Edinicaizm;
-                label9.Text=product.Sale.ToString()+"%";
+                label7.Text = product.Quantity.ToString() + " " + product.Edinicaizm;
+                label9.Text = product.Sale.ToString() + "%";
                 if (product.Img != "")
                     pictureBox1.Image = Image.FromFile(Environment.CurrentDirectory + @"\Images\" + product.Img);
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
+            }
+        }
+        private void ProductControl_DoubleClick(object sender, EventArgs e)
+        {
+            if (ProductForm.loginUser != null)
+            {
+                FormOrder formOrder = new FormOrder(product);
+                formOrder.ShowDialog();
             }
         }
     }

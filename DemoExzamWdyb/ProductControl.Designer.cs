@@ -114,7 +114,6 @@ namespace DemoExzamWdyb
             // 
             // pictureBox1
             // 
-            pictureBox1.Image = 
             pictureBox1.InitialImage = (Image)resources.GetObject("pictureBox1.InitialImage");
             pictureBox1.Location = new Point(3, 3);
             pictureBox1.Name = "pictureBox1";
@@ -148,6 +147,7 @@ namespace DemoExzamWdyb
             Controls.Add(label1);
             Name = "ProductControl";
             Size = new Size(770, 162);
+            DoubleClick += ProductControl_DoubleClick;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
